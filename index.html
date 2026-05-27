@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -77,13 +77,15 @@
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid rgba(139, 92, 246, 0.2);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.3),
           inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
       .glass-card:hover {
         border-color: rgba(139, 92, 246, 0.4);
-        box-shadow: 0 12px 40px rgba(139, 92, 246, 0.2),
+        box-shadow:
+          0 12px 40px rgba(139, 92, 246, 0.2),
           inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
 
@@ -139,7 +141,8 @@
         );
         color: white;
         border-color: transparent;
-        box-shadow: 0 0 30px rgba(139, 92, 246, 0.5),
+        box-shadow:
+          0 0 30px rgba(139, 92, 246, 0.5),
           0 4px 15px rgba(139, 92, 246, 0.3);
         transform: scale(1.02);
       }
@@ -153,7 +156,8 @@
         ) !important;
         color: white !important;
         border-color: transparent !important;
-        box-shadow: 0 0 30px rgba(16, 185, 129, 0.5),
+        box-shadow:
+          0 0 30px rgba(16, 185, 129, 0.5),
           0 4px 15px rgba(16, 185, 129, 0.3) !important;
       }
 
@@ -166,7 +170,8 @@
         ) !important;
         color: white !important;
         border-color: transparent !important;
-        box-shadow: 0 0 30px rgba(239, 68, 68, 0.5),
+        box-shadow:
+          0 0 30px rgba(239, 68, 68, 0.5),
           0 4px 15px rgba(239, 68, 68, 0.3) !important;
       }
 
@@ -283,7 +288,8 @@
         ) !important;
         color: white !important;
         border-color: transparent !important;
-        box-shadow: 0 0 30px rgba(16, 185, 129, 0.5),
+        box-shadow:
+          0 0 30px rgba(16, 185, 129, 0.5),
           0 4px 15px rgba(16, 185, 129, 0.3) !important;
       }
     </style>
@@ -617,1017 +623,578 @@
       // Questions data - all question arrays
       const originalQuestions = [
         {
-                "text": "Từ tiếng Anh 'I' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "chúng tôi",
-                        "khát",
-                        "tôi",
-                        "cái kia"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'You' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "gọi",
-                        "bạn bè",
-                        "bạn",
-                        "mọi người"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'He' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tốt",
-                        "nhà",
-                        "anh ấy",
-                        "trái cây"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'She' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "cô ấy",
-                        "dễ",
-                        "lớn",
-                        "cơm"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'We' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sữa",
-                        "chúng tôi",
-                        "trẻ em",
-                        "cô ấy"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'They' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trà",
-                        "sử dụng",
-                        "họ",
-                        "cái gì"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'It' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "thấy",
-                        "nghĩ",
-                        "làm việc",
-                        "nó"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'This' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "cho",
-                        "phụ nữ",
-                        "cái này",
-                        "nhận/lấy"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'That' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "cái kia",
-                        "tàu",
-                        "tuần",
-                        "làm"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'What' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "biết",
-                        "cái gì",
-                        "nóng",
-                        "hoặc"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Be' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nói",
-                        "nghĩ",
-                        "cơm",
-                        "là"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Have' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "ngày",
-                        "có",
-                        "tốt",
-                        "trường học"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Do' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "mới",
-                        "làm",
-                        "gọi",
-                        "nhà"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Say' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trà",
-                        "nói",
-                        "cá",
-                        "nó"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Go' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đi",
-                        "làm ơn",
-                        "đói",
-                        "biết"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Get' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nước",
-                        "nhận/lấy",
-                        "đến",
-                        "gọi"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Make' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "gọi",
-                        "bạn bè",
-                        "tạo ra",
-                        "nhà ga"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Know' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "biết",
-                        "tạo ra",
-                        "trẻ em",
-                        "trường học"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Think' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nghĩ",
-                        "họ",
-                        "không",
-                        "là"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Take' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trái cây",
-                        "cảm ơn",
-                        "ngày mai",
-                        "lấy"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'See' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hôm qua",
-                        "anh ấy",
-                        "bận",
-                        "thấy"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Come' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "không",
-                        "tôi",
-                        "đến",
-                        "trường học"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Want' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "gia đình",
-                        "làm",
-                        "cảm ơn",
-                        "muốn"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Look' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nhìn",
-                        "làm",
-                        "cơm",
-                        "bánh mì"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Use' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sử dụng",
-                        "muốn",
-                        "gia đình",
-                        "mẹ"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Find' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "vui",
-                        "tìm",
-                        "thành phố",
-                        "mọi người"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Give' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "thời gian",
-                        "cái này",
-                        "cho",
-                        "nhà"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Tell' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tìm",
-                        "tức giận",
-                        "kể/nói",
-                        "không"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Work' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nó",
-                        "năm",
-                        "làm việc",
-                        "dễ"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Call' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hôm nay",
-                        "đói",
-                        "gọi",
-                        "xe hơi"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Time' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "không",
-                        "bận",
-                        "năm",
-                        "thời gian"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Day' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sữa",
-                        "nghĩ",
-                        "ngày",
-                        "chị/em gái"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Night' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "bạn",
-                        "đêm",
-                        "căn phòng",
-                        "hôm qua"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Week' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "bây giờ",
-                        "tuần",
-                        "nếu",
-                        "anh/em trai"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Month' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nóng",
-                        "thư giãn",
-                        "đàn ông",
-                        "tháng"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Year' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "bố",
-                        "năm",
-                        "nhận/lấy",
-                        "tôi"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Today' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trường học",
-                        "sử dụng",
-                        "không",
-                        "hôm nay"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Tomorrow' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "ngày mai",
-                        "bố",
-                        "trà",
-                        "muốn"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Yesterday' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trẻ em",
-                        "hôm qua",
-                        "nhà ga",
-                        "đi"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Now' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đêm",
-                        "bạn bè",
-                        "năm",
-                        "bây giờ"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Family' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "năm",
-                        "lớn",
-                        "gia đình",
-                        "hào hứng"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Father' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nóng",
-                        "bố",
-                        "và",
-                        "bận"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Mother' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sử dụng",
-                        "mẹ",
-                        "nghĩ",
-                        "tàu"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Brother' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "biết",
-                        "anh/em trai",
-                        "tìm",
-                        "thấy"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Sister' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "không",
-                        "tốt",
-                        "buồn",
-                        "chị/em gái"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Friend' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "bạn bè",
-                        "căn phòng",
-                        "xe hơi",
-                        "mẹ"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'People' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hoặc",
-                        "đói",
-                        "mọi người",
-                        "tuần"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Man' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đàn ông",
-                        "nhà ga",
-                        "nhà",
-                        "thời gian"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Woman' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "xe hơi",
-                        "nhận/lấy",
-                        "kể/nói",
-                        "phụ nữ"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Child' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tốt",
-                        "trẻ em",
-                        "tháng",
-                        "vâng"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Home' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "mệt",
-                        "quốc gia",
-                        "sử dụng",
-                        "nhà"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'School' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trường học",
-                        "mẹ",
-                        "là",
-                        "cái kia"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Company' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tốt",
-                        "có",
-                        "dễ",
-                        "công ty"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Room' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "căn phòng",
-                        "cà phê",
-                        "lạnh",
-                        "trà"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'City' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "xấu",
-                        "lấy",
-                        "thành phố",
-                        "không"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Country' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "quốc gia",
-                        "tháng",
-                        "đi",
-                        "nóng"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Road' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "con đường",
-                        "đi",
-                        "cá",
-                        "tạo ra"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Car' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tuần",
-                        "xe hơi",
-                        "kể/nói",
-                        "đồ ăn"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Train' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tức giận",
-                        "nhưng",
-                        "chị/em gái",
-                        "tàu"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Station' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "là",
-                        "kể/nói",
-                        "nhà ga",
-                        "căn phòng"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Food' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đồ ăn",
-                        "nếu",
-                        "nhà ga",
-                        "gia đình"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Water' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "thịt",
-                        "nước",
-                        "nói",
-                        "cảm ơn"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Rice' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "căn phòng",
-                        "chị/em gái",
-                        "cơm",
-                        "nóng"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Bread' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "anh ấy",
-                        "kể/nói",
-                        "thấy",
-                        "bánh mì"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Meat' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sợ",
-                        "cà phê",
-                        "cái này",
-                        "thịt"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Fish' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tôi",
-                        "lớn",
-                        "cá",
-                        "khát"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Fruit' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "mọi người",
-                        "tạo ra",
-                        "năm",
-                        "trái cây"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Coffee' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đi",
-                        "bạn",
-                        "thời gian",
-                        "cà phê"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Tea' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "khó",
-                        "trà",
-                        "cái này",
-                        "thấy"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Milk' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "không",
-                        "sữa",
-                        "nói",
-                        "nhà ga"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Good' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sử dụng",
-                        "tốt",
-                        "không",
-                        "cá"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Bad' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "cảm ơn",
-                        "xấu",
-                        "bạn",
-                        "nhà ga"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Big' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đêm",
-                        "cái kia",
-                        "đàn ông",
-                        "lớn"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Small' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tôi",
-                        "dễ",
-                        "vâng",
-                        "nhỏ"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Hot' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nóng",
-                        "hào hứng",
-                        "hôm qua",
-                        "lớn"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Cold' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hào hứng",
-                        "lạnh",
-                        "khát",
-                        "vì vậy"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'New' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "mới",
-                        "năm",
-                        "tàu",
-                        "cơm"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Old' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "buồn",
-                        "nhưng",
-                        "cũ/già",
-                        "và"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Easy' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nếu",
-                        "dễ",
-                        "trái cây",
-                        "anh/em trai"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Difficult' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tốt",
-                        "cho",
-                        "thời gian",
-                        "khó"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Happy' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "tốt",
-                        "vui",
-                        "đi",
-                        "xấu"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Sad' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nhưng",
-                        "buồn",
-                        "vì vậy",
-                        "bạn bè"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Angry' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "anh ấy",
-                        "tức giận",
-                        "đàn ông",
-                        "hoặc"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Tired' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hoặc",
-                        "nóng",
-                        "mệt",
-                        "tàu"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Busy' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "trường học",
-                        "thành phố",
-                        "phụ nữ",
-                        "bận"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Excited' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "anh/em trai",
-                        "làm",
-                        "hào hứng",
-                        "tàu"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Scared' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "sợ",
-                        "mẹ",
-                        "sữa",
-                        "xấu"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Relaxed' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "năm",
-                        "thư giãn",
-                        "chúng tôi",
-                        "thịt"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Hungry' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đói",
-                        "ngày mai",
-                        "không",
-                        "kể/nói"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Thirsty' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "khó",
-                        "khát",
-                        "bố",
-                        "ngày"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'And' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "và",
-                        "nhà ga",
-                        "kể/nói",
-                        "làm ơn"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'But' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "có",
-                        "cảm ơn",
-                        "cơm",
-                        "nhưng"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'Because' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "buồn",
-                        "bởi vì",
-                        "bây giờ",
-                        "quốc gia"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'So' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "anh/em trai",
-                        "hoặc",
-                        "vì vậy",
-                        "cơm"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'If' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "nếu",
-                        "đi",
-                        "mệt",
-                        "chị/em gái"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Or' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "hoặc",
-                        "thư giãn",
-                        "buồn",
-                        "cá"
-                ],
-                "correct": 0
-        },
-        {
-                "text": "Từ tiếng Anh 'Yes' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "muốn",
-                        "nhà",
-                        "nếu",
-                        "vâng"
-                ],
-                "correct": 3
-        },
-        {
-                "text": "Từ tiếng Anh 'No' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "đồ ăn",
-                        "thịt",
-                        "không",
-                        "cũ/già"
-                ],
-                "correct": 2
-        },
-        {
-                "text": "Từ tiếng Anh 'Please' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "buồn",
-                        "làm ơn",
-                        "không",
-                        "cho"
-                ],
-                "correct": 1
-        },
-        {
-                "text": "Từ tiếng Anh 'Thanks' có nghĩa tiếng Việt là gì?",
-                "options": [
-                        "cảm ơn",
-                        "làm việc",
-                        "quốc gia",
-                        "hôm qua"
-                ],
-                "correct": 0
-        }
-];
+          text: "Từ tiếng Anh 'I' có nghĩa tiếng Việt là gì?",
+          options: ["chúng tôi", "khát", "tôi", "cái kia"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'You' có nghĩa tiếng Việt là gì?",
+          options: ["gọi", "bạn bè", "bạn", "mọi người"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'He' có nghĩa tiếng Việt là gì?",
+          options: ["tốt", "nhà", "anh ấy", "trái cây"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'She' có nghĩa tiếng Việt là gì?",
+          options: ["cô ấy", "dễ", "lớn", "cơm"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'We' có nghĩa tiếng Việt là gì?",
+          options: ["sữa", "chúng tôi", "trẻ em", "cô ấy"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'They' có nghĩa tiếng Việt là gì?",
+          options: ["trà", "sử dụng", "họ", "cái gì"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'It' có nghĩa tiếng Việt là gì?",
+          options: ["thấy", "nghĩ", "làm việc", "nó"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'This' có nghĩa tiếng Việt là gì?",
+          options: ["cho", "phụ nữ", "cái này", "nhận/lấy"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'That' có nghĩa tiếng Việt là gì?",
+          options: ["cái kia", "tàu", "tuần", "làm"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'What' có nghĩa tiếng Việt là gì?",
+          options: ["biết", "cái gì", "nóng", "hoặc"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Be' có nghĩa tiếng Việt là gì?",
+          options: ["nói", "nghĩ", "cơm", "là"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Have' có nghĩa tiếng Việt là gì?",
+          options: ["ngày", "có", "tốt", "trường học"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Do' có nghĩa tiếng Việt là gì?",
+          options: ["mới", "làm", "gọi", "nhà"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Say' có nghĩa tiếng Việt là gì?",
+          options: ["trà", "nói", "cá", "nó"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Go' có nghĩa tiếng Việt là gì?",
+          options: ["đi", "làm ơn", "đói", "biết"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Get' có nghĩa tiếng Việt là gì?",
+          options: ["nước", "nhận/lấy", "đến", "gọi"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Make' có nghĩa tiếng Việt là gì?",
+          options: ["gọi", "bạn bè", "tạo ra", "nhà ga"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Know' có nghĩa tiếng Việt là gì?",
+          options: ["biết", "tạo ra", "trẻ em", "trường học"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Think' có nghĩa tiếng Việt là gì?",
+          options: ["nghĩ", "họ", "không", "là"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Take' có nghĩa tiếng Việt là gì?",
+          options: ["trái cây", "cảm ơn", "ngày mai", "lấy"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'See' có nghĩa tiếng Việt là gì?",
+          options: ["hôm qua", "anh ấy", "bận", "thấy"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Come' có nghĩa tiếng Việt là gì?",
+          options: ["không", "tôi", "đến", "trường học"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Want' có nghĩa tiếng Việt là gì?",
+          options: ["gia đình", "làm", "cảm ơn", "muốn"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Look' có nghĩa tiếng Việt là gì?",
+          options: ["nhìn", "làm", "cơm", "bánh mì"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Use' có nghĩa tiếng Việt là gì?",
+          options: ["sử dụng", "muốn", "gia đình", "mẹ"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Find' có nghĩa tiếng Việt là gì?",
+          options: ["vui", "tìm", "thành phố", "mọi người"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Give' có nghĩa tiếng Việt là gì?",
+          options: ["thời gian", "cái này", "cho", "nhà"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Tell' có nghĩa tiếng Việt là gì?",
+          options: ["tìm", "tức giận", "kể/nói", "không"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Work' có nghĩa tiếng Việt là gì?",
+          options: ["nó", "năm", "làm việc", "dễ"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Call' có nghĩa tiếng Việt là gì?",
+          options: ["hôm nay", "đói", "gọi", "xe hơi"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Time' có nghĩa tiếng Việt là gì?",
+          options: ["không", "bận", "năm", "thời gian"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Day' có nghĩa tiếng Việt là gì?",
+          options: ["sữa", "nghĩ", "ngày", "chị/em gái"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Night' có nghĩa tiếng Việt là gì?",
+          options: ["bạn", "đêm", "căn phòng", "hôm qua"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Week' có nghĩa tiếng Việt là gì?",
+          options: ["bây giờ", "tuần", "nếu", "anh/em trai"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Month' có nghĩa tiếng Việt là gì?",
+          options: ["nóng", "thư giãn", "đàn ông", "tháng"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Year' có nghĩa tiếng Việt là gì?",
+          options: ["bố", "năm", "nhận/lấy", "tôi"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Today' có nghĩa tiếng Việt là gì?",
+          options: ["trường học", "sử dụng", "không", "hôm nay"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Tomorrow' có nghĩa tiếng Việt là gì?",
+          options: ["ngày mai", "bố", "trà", "muốn"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Yesterday' có nghĩa tiếng Việt là gì?",
+          options: ["trẻ em", "hôm qua", "nhà ga", "đi"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Now' có nghĩa tiếng Việt là gì?",
+          options: ["đêm", "bạn bè", "năm", "bây giờ"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Family' có nghĩa tiếng Việt là gì?",
+          options: ["năm", "lớn", "gia đình", "hào hứng"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Father' có nghĩa tiếng Việt là gì?",
+          options: ["nóng", "bố", "và", "bận"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Mother' có nghĩa tiếng Việt là gì?",
+          options: ["sử dụng", "mẹ", "nghĩ", "tàu"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Brother' có nghĩa tiếng Việt là gì?",
+          options: ["biết", "anh/em trai", "tìm", "thấy"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Sister' có nghĩa tiếng Việt là gì?",
+          options: ["không", "tốt", "buồn", "chị/em gái"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Friend' có nghĩa tiếng Việt là gì?",
+          options: ["bạn bè", "căn phòng", "xe hơi", "mẹ"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'People' có nghĩa tiếng Việt là gì?",
+          options: ["hoặc", "đói", "mọi người", "tuần"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Man' có nghĩa tiếng Việt là gì?",
+          options: ["đàn ông", "nhà ga", "nhà", "thời gian"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Woman' có nghĩa tiếng Việt là gì?",
+          options: ["xe hơi", "nhận/lấy", "kể/nói", "phụ nữ"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Child' có nghĩa tiếng Việt là gì?",
+          options: ["tốt", "trẻ em", "tháng", "vâng"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Home' có nghĩa tiếng Việt là gì?",
+          options: ["mệt", "quốc gia", "sử dụng", "nhà"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'School' có nghĩa tiếng Việt là gì?",
+          options: ["trường học", "mẹ", "là", "cái kia"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Company' có nghĩa tiếng Việt là gì?",
+          options: ["tốt", "có", "dễ", "công ty"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Room' có nghĩa tiếng Việt là gì?",
+          options: ["căn phòng", "cà phê", "lạnh", "trà"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'City' có nghĩa tiếng Việt là gì?",
+          options: ["xấu", "lấy", "thành phố", "không"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Country' có nghĩa tiếng Việt là gì?",
+          options: ["quốc gia", "tháng", "đi", "nóng"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Road' có nghĩa tiếng Việt là gì?",
+          options: ["con đường", "đi", "cá", "tạo ra"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Car' có nghĩa tiếng Việt là gì?",
+          options: ["tuần", "xe hơi", "kể/nói", "đồ ăn"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Train' có nghĩa tiếng Việt là gì?",
+          options: ["tức giận", "nhưng", "chị/em gái", "tàu"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Station' có nghĩa tiếng Việt là gì?",
+          options: ["là", "kể/nói", "nhà ga", "căn phòng"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Food' có nghĩa tiếng Việt là gì?",
+          options: ["đồ ăn", "nếu", "nhà ga", "gia đình"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Water' có nghĩa tiếng Việt là gì?",
+          options: ["thịt", "nước", "nói", "cảm ơn"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Rice' có nghĩa tiếng Việt là gì?",
+          options: ["căn phòng", "chị/em gái", "cơm", "nóng"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Bread' có nghĩa tiếng Việt là gì?",
+          options: ["anh ấy", "kể/nói", "thấy", "bánh mì"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Meat' có nghĩa tiếng Việt là gì?",
+          options: ["sợ", "cà phê", "cái này", "thịt"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Fish' có nghĩa tiếng Việt là gì?",
+          options: ["tôi", "lớn", "cá", "khát"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Fruit' có nghĩa tiếng Việt là gì?",
+          options: ["mọi người", "tạo ra", "năm", "trái cây"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Coffee' có nghĩa tiếng Việt là gì?",
+          options: ["đi", "bạn", "thời gian", "cà phê"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Tea' có nghĩa tiếng Việt là gì?",
+          options: ["khó", "trà", "cái này", "thấy"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Milk' có nghĩa tiếng Việt là gì?",
+          options: ["không", "sữa", "nói", "nhà ga"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Good' có nghĩa tiếng Việt là gì?",
+          options: ["sử dụng", "tốt", "không", "cá"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Bad' có nghĩa tiếng Việt là gì?",
+          options: ["cảm ơn", "xấu", "bạn", "nhà ga"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Big' có nghĩa tiếng Việt là gì?",
+          options: ["đêm", "cái kia", "đàn ông", "lớn"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Small' có nghĩa tiếng Việt là gì?",
+          options: ["tôi", "dễ", "vâng", "nhỏ"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Hot' có nghĩa tiếng Việt là gì?",
+          options: ["nóng", "hào hứng", "hôm qua", "lớn"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Cold' có nghĩa tiếng Việt là gì?",
+          options: ["hào hứng", "lạnh", "khát", "vì vậy"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'New' có nghĩa tiếng Việt là gì?",
+          options: ["mới", "năm", "tàu", "cơm"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Old' có nghĩa tiếng Việt là gì?",
+          options: ["buồn", "nhưng", "cũ/già", "và"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Easy' có nghĩa tiếng Việt là gì?",
+          options: ["nếu", "dễ", "trái cây", "anh/em trai"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Difficult' có nghĩa tiếng Việt là gì?",
+          options: ["tốt", "cho", "thời gian", "khó"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Happy' có nghĩa tiếng Việt là gì?",
+          options: ["tốt", "vui", "đi", "xấu"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Sad' có nghĩa tiếng Việt là gì?",
+          options: ["nhưng", "buồn", "vì vậy", "bạn bè"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Angry' có nghĩa tiếng Việt là gì?",
+          options: ["anh ấy", "tức giận", "đàn ông", "hoặc"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Tired' có nghĩa tiếng Việt là gì?",
+          options: ["hoặc", "nóng", "mệt", "tàu"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Busy' có nghĩa tiếng Việt là gì?",
+          options: ["trường học", "thành phố", "phụ nữ", "bận"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Excited' có nghĩa tiếng Việt là gì?",
+          options: ["anh/em trai", "làm", "hào hứng", "tàu"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Scared' có nghĩa tiếng Việt là gì?",
+          options: ["sợ", "mẹ", "sữa", "xấu"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Relaxed' có nghĩa tiếng Việt là gì?",
+          options: ["năm", "thư giãn", "chúng tôi", "thịt"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Hungry' có nghĩa tiếng Việt là gì?",
+          options: ["đói", "ngày mai", "không", "kể/nói"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Thirsty' có nghĩa tiếng Việt là gì?",
+          options: ["khó", "khát", "bố", "ngày"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'And' có nghĩa tiếng Việt là gì?",
+          options: ["và", "nhà ga", "kể/nói", "làm ơn"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'But' có nghĩa tiếng Việt là gì?",
+          options: ["có", "cảm ơn", "cơm", "nhưng"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'Because' có nghĩa tiếng Việt là gì?",
+          options: ["buồn", "bởi vì", "bây giờ", "quốc gia"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'So' có nghĩa tiếng Việt là gì?",
+          options: ["anh/em trai", "hoặc", "vì vậy", "cơm"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'If' có nghĩa tiếng Việt là gì?",
+          options: ["nếu", "đi", "mệt", "chị/em gái"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Or' có nghĩa tiếng Việt là gì?",
+          options: ["hoặc", "thư giãn", "buồn", "cá"],
+          correct: 0,
+        },
+        {
+          text: "Từ tiếng Anh 'Yes' có nghĩa tiếng Việt là gì?",
+          options: ["muốn", "nhà", "nếu", "vâng"],
+          correct: 3,
+        },
+        {
+          text: "Từ tiếng Anh 'No' có nghĩa tiếng Việt là gì?",
+          options: ["đồ ăn", "thịt", "không", "cũ/già"],
+          correct: 2,
+        },
+        {
+          text: "Từ tiếng Anh 'Please' có nghĩa tiếng Việt là gì?",
+          options: ["buồn", "làm ơn", "không", "cho"],
+          correct: 1,
+        },
+        {
+          text: "Từ tiếng Anh 'Thanks' có nghĩa tiếng Việt là gì?",
+          options: ["cảm ơn", "làm việc", "quốc gia", "hôm qua"],
+          correct: 0,
+        },
+      ];
       // State variables
       let questions = [];
+      const vocabulary = buildVocabularyBank(originalQuestions);
+
+      function buildVocabularyBank(seedQuestions) {
+        const unique = new Map();
+
+        seedQuestions.forEach((q) => {
+          const match = q.text.match(/'([^']+)'/);
+          const enWord = match ? match[1].trim() : "";
+          const viWord = q.options[q.correct];
+
+          if (!enWord || !viWord) {
+            return;
+          }
+
+          unique.set(enWord.toLowerCase(), { en: enWord, vi: viWord });
+        });
+
+        return Array.from(unique.values());
+      }
+
+      function sampleWrongAnswers(pool, correctAnswer, count = 3) {
+        const shuffledPool = shuffleArray(
+          pool.filter((option) => option !== correctAnswer),
+        );
+
+        const uniqueWrongAnswers = [];
+
+        for (const option of shuffledPool) {
+          if (uniqueWrongAnswers.includes(option)) {
+            continue;
+          }
+
+          uniqueWrongAnswers.push(option);
+          if (uniqueWrongAnswers.length === count) {
+            break;
+          }
+        }
+
+        return uniqueWrongAnswers;
+      }
+
+      function createBilingualQuestion(item) {
+        const isViToEn = Math.random() > 0.5;
+        const correctAnswer = isViToEn ? item.en : item.vi;
+        const pool = vocabulary.map((v) => (isViToEn ? v.en : v.vi));
+        const wrongAnswers = sampleWrongAnswers(pool, correctAnswer, 3);
+        const options = shuffleArray([correctAnswer, ...wrongAnswers]);
+
+        return {
+          text: isViToEn
+            ? `Từ tiếng Việt "${item.vi}" có nghĩa tiếng Anh là gì?`
+            : `Từ tiếng Anh "${item.en}" có nghĩa tiếng Việt là gì?`,
+          options,
+          correct: options.indexOf(correctAnswer),
+        };
+      }
+
+      function generateQuestions(sourceVocabulary = vocabulary) {
+        return sourceVocabulary.map((item) => createBilingualQuestion(item));
+      }
+
+      questions = generateQuestions();
       let wrongQuestions = []; // Store wrong questions for review
       let currentMode = ""; // exam, quickReview, wrongReview, all
       let isQuickReviewMode = false;
       let answeredCount = 0;
 
       // Initialize
-      document.getElementById(
-        "totalQuestionsCount"
-      ).textContent = `${originalQuestions.length} câu`;
+      document.getElementById("totalQuestionsCount").textContent =
+        `${vocabulary.length} câu`;
       lucide.createIcons();
       updateWrongQuestionsButton();
 
@@ -1642,8 +1209,9 @@
       }
 
       function getRandomQuestions(count) {
-        const shuffled = shuffleArray(originalQuestions);
-        return shuffled.slice(0, count);
+        const shuffled = shuffleArray(vocabulary);
+        const selectedVocabulary = shuffled.slice(0, Math.min(count, shuffled.length));
+        return generateQuestions(selectedVocabulary);
       }
 
       // Mode functions
@@ -1653,9 +1221,9 @@
         questions = getRandomQuestions(40);
         showQuiz(
           "Chọn đề 40 câu",
-          "Random từ ngân hàng " + originalQuestions.length + " câu",
+          "Random từ ngân hàng " + vocabulary.length + " câu",
           "from-indigo-500 to-purple-600",
-          "file-text"
+          "file-text",
         );
       }
 
@@ -1667,7 +1235,7 @@
           "Ôn nhanh",
           "Xem đáp án đúng ngay lập tức",
           "from-emerald-500 to-teal-600",
-          "zap"
+          "zap",
         );
       }
 
@@ -1683,19 +1251,19 @@
           "Ôn lại câu sai",
           `${wrongQuestions.length} câu cần ôn lại`,
           "from-red-500 to-rose-600",
-          "refresh-cw"
+          "refresh-cw",
         );
       }
 
       function startAllQuestions() {
         currentMode = "all";
         isQuickReviewMode = false;
-        questions = shuffleArray([...originalQuestions]);
+        questions = generateQuestions(shuffleArray([...vocabulary]));
         showQuiz(
           "Tất cả câu hỏi",
-          `${originalQuestions.length} câu trong ngân hàng`,
+          `${vocabulary.length} câu trong ngân hàng`,
           "from-amber-500 to-orange-600",
-          "book-open"
+          "book-open",
         );
       }
 
@@ -1708,23 +1276,19 @@
         indicator.classList.remove("hidden");
         document.getElementById("modeName").textContent = name;
         document.getElementById("modeDescription").textContent = description;
-        document.getElementById(
-          "modeIcon"
-        ).className = `w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient}`;
-        document.getElementById(
-          "modeIcon"
-        ).innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 text-white"></i>`;
+        document.getElementById("modeIcon").className =
+          `w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient}`;
+        document.getElementById("modeIcon").innerHTML =
+          `<i data-lucide="${icon}" class="w-5 h-5 text-white"></i>`;
 
         // Show progress and buttons
         document.getElementById("progressContainer").classList.remove("hidden");
         document.getElementById("buttonGroup").classList.remove("hidden");
+        document.getElementById("resultCard").classList.add("hidden");
+        document.getElementById("retryContainer").classList.add("hidden");
+        document.getElementById("statsFooter").classList.add("hidden");
 
-        // Update progress text
-        document.getElementById(
-          "progressText"
-        ).textContent = `0/${questions.length} câu đã trả lời`;
-
-        // Render questions
+        resetSubmitButton();
         renderQuestions();
 
         // Reinitialize icons
@@ -1752,6 +1316,7 @@
         // Reset progress
         document.getElementById("progressBar").style.width = "0%";
         answeredCount = 0;
+        resetSubmitButton();
 
         // Scroll to top
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1800,12 +1365,12 @@
               }
             });
           },
-          { threshold: 0.2 }
+          { threshold: 0.2 },
         );
 
         questions.forEach((q, index) => {
           const shuffledOptions = shuffleArray(
-            q.options.map((opt, i) => ({ text: opt, index: i }))
+            q.options.map((opt, i) => ({ text: opt, index: i })),
           );
           q.shuffled = shuffledOptions;
 
@@ -1845,7 +1410,7 @@
                     }
                   </div>
                 </label>
-              `
+              `,
                 )
                 .join("")}
             </div>
@@ -1861,7 +1426,7 @@
 
       function updateProgress() {
         answeredCount = questions.filter((_, i) =>
-          document.querySelector(`input[name="q${i}"]:checked`)
+          document.querySelector(`input[name="q${i}"]:checked`),
         ).length;
         const percent = (answeredCount / questions.length) * 100;
 
@@ -1871,9 +1436,8 @@
           ease: "power2.out",
         });
 
-        document.getElementById(
-          "progressText"
-        ).textContent = `${answeredCount}/${questions.length} câu đã trả lời`;
+        document.getElementById("progressText").textContent =
+          `${answeredCount}/${questions.length} câu đã trả lời`;
       }
 
       function createConfetti() {
@@ -1950,7 +1514,7 @@
         const newWrongQuestions = [];
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `
+        submitBtn.innerHTML =           `
           <span class="relative z-10 flex items-center gap-3">
             <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -1963,7 +1527,7 @@
         setTimeout(() => {
           questions.forEach((q, index) => {
             const selected = document.querySelector(
-              `input[name="q${index}"]:checked`
+              `input[name="q${index}"]:checked`,
             );
             const div = questionDivs[index];
             const labels = div.querySelectorAll(".option-label");
@@ -1973,7 +1537,7 @@
               if (optIndex === q.correct) {
                 label.classList.add("correct-answer");
                 const iconSpan = label.querySelector(
-                  ".option-content span:last-child"
+                  ".option-content span:last-child",
                 );
                 iconSpan.innerHTML =
                   '<i data-lucide="check" class="w-6 h-6 text-white"></i>';
@@ -1981,7 +1545,7 @@
               } else if (selected && parseInt(selected.value) === optIndex) {
                 label.classList.add("wrong-answer");
                 const iconSpan = label.querySelector(
-                  ".option-content span:last-child"
+                  ".option-content span:last-child",
                 );
                 iconSpan.innerHTML =
                   '<i data-lucide="x" class="w-6 h-6 text-white"></i>';
@@ -2026,11 +1590,11 @@
           if (currentMode === "wrongReview") {
             questions.forEach((q, index) => {
               const selected = document.querySelector(
-                `input[name="q${index}"]:checked`
+                `input[name="q${index}"]:checked`,
               );
               if (selected && parseInt(selected.value) === q.correct) {
                 wrongQuestions = wrongQuestions.filter(
-                  (wq) => wq.text !== q.text
+                  (wq) => wq.text !== q.text,
                 );
               }
             });
@@ -2117,7 +1681,7 @@
         } else if (currentMode === "wrongReview") {
           questions = shuffleArray([...wrongQuestions]);
         } else {
-          questions = shuffleArray([...originalQuestions]);
+          questions = generateQuestions(shuffleArray([...vocabulary]));
         }
         resetQuizUI();
       }
@@ -2126,11 +1690,23 @@
         resetQuizUI();
       }
 
+      function resetSubmitButton() {
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.classList.remove("hidden");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML =           `
+          <span class="relative z-10 flex items-center gap-3">
+            <i data-lucide="send" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
+            <span>Nộp bài</span>
+          </span>
+          <div class="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        `;
+      }
+
       function resetQuizUI() {
         document.getElementById("progressBar").style.width = "0%";
-        document.getElementById(
-          "progressText"
-        ).textContent = `0/${questions.length} câu đã trả lời`;
+        document.getElementById("progressText").textContent =
+          `0/${questions.length} câu đã trả lời`;
         answeredCount = 0;
 
         document.getElementById("resultCard").classList.add("hidden");
@@ -2154,3 +1730,5 @@
     </script>
   </body>
 </html>
+
+
