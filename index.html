@@ -411,7 +411,7 @@
             </div>
             <span class="text-white font-semibold text-sm">Chọn đề 40 câu</span>
             <span class="text-slate-400 text-xs"
-              >5 đáp án/câu • nhiễu gần nghĩa</span
+              >Trộn trắc nghiệm • nghe • điền</span
             >
           </button>
 
@@ -1197,6 +1197,11 @@
       const HARD_OPTION_COUNT = 5;
       let currentOptionCount = HARD_OPTION_COUNT;
       let currentQuestionType = "mcq";
+      const MIXED_DISTRIBUTION = {
+        mcq: 0.15,
+        fill: 0.5,
+        listen: 0.35,
+      };
 
       const semanticGroups = {
         pronouns: ["i", "you", "he", "she", "we", "they", "it", "this", "that", "what"],
@@ -1428,6 +1433,29 @@
         };
       }
 
+      function buildMixedQuestionTypes(totalQuestions) {
+        const mcqCount = Math.round(totalQuestions * MIXED_DISTRIBUTION.mcq);
+        const remaining = Math.max(0, totalQuestions - mcqCount);
+
+        const fillShare =
+          MIXED_DISTRIBUTION.fill /
+          (MIXED_DISTRIBUTION.fill + MIXED_DISTRIBUTION.listen);
+        const fillCount = Math.round(remaining * fillShare);
+        const listenCount = Math.max(0, remaining - fillCount);
+
+        const mixedTypes = [
+          ...Array(mcqCount).fill("mcq"),
+          ...Array(fillCount).fill("fill"),
+          ...Array(listenCount).fill("listen"),
+        ];
+
+        while (mixedTypes.length < totalQuestions) {
+          mixedTypes.push("fill");
+        }
+
+        return shuffleArray(mixedTypes).slice(0, totalQuestions);
+      }
+
       function createQuestionByType(
         item,
         sourceVocabulary,
@@ -1442,17 +1470,6 @@
           return createFillBlankQuestion(item);
         }
 
-        if (questionType === "mixed") {
-          const types = ["mcq", "listen", "fill"];
-          const randomType = types[Math.floor(Math.random() * types.length)];
-          return createQuestionByType(
-            item,
-            sourceVocabulary,
-            optionCount,
-            randomType,
-          );
-        }
-
         return createMultipleChoiceQuestion(item, sourceVocabulary, optionCount);
       }
 
@@ -1461,6 +1478,18 @@
         optionCount = DEFAULT_OPTION_COUNT,
         questionType = "mcq",
       ) {
+        if (questionType === "mixed") {
+          const mixedTypes = buildMixedQuestionTypes(sourceVocabulary.length);
+          return sourceVocabulary.map((item, index) =>
+            createQuestionByType(
+              item,
+              sourceVocabulary,
+              optionCount,
+              mixedTypes[index],
+            ),
+          );
+        }
+
         return sourceVocabulary.map((item) =>
           createQuestionByType(item, sourceVocabulary, optionCount, questionType),
         );
@@ -1612,7 +1641,7 @@
         currentMode = "exam";
         isQuickReviewMode = false;
         currentOptionCount = HARD_OPTION_COUNT;
-        currentQuestionType = "mcq";
+        currentQuestionType = "mixed";
         questions = getRandomQuestions(
           40,
           currentOptionCount,
@@ -1620,7 +1649,7 @@
         );
         showQuiz(
           "Chọn đề 40 câu",
-          "5 đáp án/câu • nhiễu gần nghĩa",
+          "Trộn trắc nghiệm + nghe + điền trong 40 câu",
           "from-indigo-500 to-purple-600",
           "file-text",
         );
@@ -2274,6 +2303,9 @@
     </script>
   </body>
 </html>
+
+
+
 
 
 
