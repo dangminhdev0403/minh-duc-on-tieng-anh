@@ -278,6 +278,45 @@
         box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
       }
 
+
+      .fill-input {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border-radius: 0.9rem;
+        border: 2px solid rgba(100, 116, 139, 0.4);
+        background: rgba(15, 23, 42, 0.6);
+        color: #e2e8f0;
+        font-weight: 600;
+        transition: all 0.25s ease;
+      }
+
+      .fill-input::placeholder {
+        color: #94a3b8;
+      }
+
+      .fill-input:focus {
+        outline: none;
+        border-color: rgba(14, 165, 233, 0.9);
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+      }
+
+      .fill-input.fill-correct {
+        border-color: rgba(16, 185, 129, 0.9);
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+      }
+
+      .fill-input.fill-wrong {
+        border-color: rgba(239, 68, 68, 0.9);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+      }
+
+      .listen-btn {
+        transition: transform 0.2s ease;
+      }
+
+      .listen-btn:hover {
+        transform: scale(1.05);
+      }
       /* Quick review mode - show correct answer highlight */
       .quick-review .correct-answer .option-content {
         background: linear-gradient(
@@ -360,7 +399,7 @@
           <i data-lucide="layout-grid" class="w-5 h-5 text-purple-400"></i>
           Chọn chế độ ôn tập
         </h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
           <button
             onclick="startExam()"
             class="mode-btn group flex flex-col items-center gap-2 p-4 bg-slate-800/50 border-2 border-slate-600/30 rounded-2xl hover:border-purple-500/50 transition-all duration-300"
@@ -371,7 +410,9 @@
               <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
             </div>
             <span class="text-white font-semibold text-sm">Chọn đề 40 câu</span>
-            <span class="text-slate-400 text-xs">Random từ ngân hàng</span>
+            <span class="text-slate-400 text-xs"
+              >5 đáp án/câu • nhiễu gần nghĩa</span
+            >
           </button>
 
           <button
@@ -417,6 +458,32 @@
             <span id="totalQuestionsCount" class="text-slate-400 text-xs"
               >0 câu</span
             >
+          </button>
+
+          <button
+            onclick="startFillBlankMode()"
+            class="mode-btn group flex flex-col items-center gap-2 p-4 bg-slate-800/50 border-2 border-slate-600/30 rounded-2xl hover:border-cyan-500/50 transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+            >
+              <i data-lucide="pen-line" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-white font-semibold text-sm">Điền chỗ trống</span>
+            <span class="text-slate-400 text-xs">Nhập đáp án Anh ↔ Việt</span>
+          </button>
+
+          <button
+            onclick="startListeningMode()"
+            class="mode-btn group flex flex-col items-center gap-2 p-4 bg-slate-800/50 border-2 border-slate-600/30 rounded-2xl hover:border-sky-500/50 transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-gradient-to-br from-sky-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+            >
+              <i data-lucide="headphones" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="text-white font-semibold text-sm">Luyện nghe</span>
+            <span class="text-slate-400 text-xs">Nghe phát âm rồi chọn</span>
           </button>
         </div>
       </div>
@@ -1126,6 +1193,22 @@
       // State variables
       let questions = [];
       const vocabulary = buildVocabularyBank(originalQuestions);
+      const DEFAULT_OPTION_COUNT = 4;
+      const HARD_OPTION_COUNT = 5;
+      let currentOptionCount = HARD_OPTION_COUNT;
+      let currentQuestionType = "mcq";
+
+      const semanticGroups = {
+        pronouns: ["i", "you", "he", "she", "we", "they", "it", "this", "that", "what"],
+        verbs: ["be", "have", "do", "say", "go", "get", "make", "know", "think", "take", "see", "come", "want", "look", "use", "find", "give", "tell", "work", "call"],
+        time: ["time", "day", "night", "week", "month", "year", "today", "tomorrow", "yesterday", "now"],
+        people: ["family", "father", "mother", "brother", "sister", "friend", "people", "man", "woman", "child"],
+        places: ["home", "school", "company", "room", "city", "country", "road", "car", "train", "station"],
+        food: ["food", "water", "rice", "bread", "meat", "fish", "fruit", "coffee", "tea", "milk"],
+        adjectives: ["good", "bad", "big", "small", "hot", "cold", "new", "old", "easy", "difficult", "happy", "sad", "angry", "tired", "busy", "excited", "scared", "relaxed", "hungry", "thirsty"],
+        connectors: ["and", "but", "because", "so", "if", "or", "yes", "no", "please", "thanks"],
+      };
+      const wordCategoryByEn = buildWordCategoryMap(semanticGroups);
 
       function buildVocabularyBank(seedQuestions) {
         const unique = new Map();
@@ -1145,52 +1228,254 @@
         return Array.from(unique.values());
       }
 
-      function sampleWrongAnswers(pool, correctAnswer, count = 3) {
-        const shuffledPool = shuffleArray(
-          pool.filter((option) => option !== correctAnswer),
-        );
+      function buildWordCategoryMap(groups) {
+        const map = new Map();
 
-        const uniqueWrongAnswers = [];
+        Object.entries(groups).forEach(([category, words]) => {
+          words.forEach((word) => {
+            map.set(word.toLowerCase(), category);
+          });
+        });
 
-        for (const option of shuffledPool) {
-          if (uniqueWrongAnswers.includes(option)) {
-            continue;
-          }
-
-          uniqueWrongAnswers.push(option);
-          if (uniqueWrongAnswers.length === count) {
-            break;
-          }
-        }
-
-        return uniqueWrongAnswers;
+        return map;
       }
 
-      function createBilingualQuestion(item) {
+      function getWordCategory(enWord) {
+        return wordCategoryByEn.get((enWord || "").toLowerCase()) || "other";
+      }
+
+      function normalizeAnswer(value) {
+        return (value || "")
+          .toString()
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/[^a-z0-9\s/]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function getAcceptedAnswers(answer) {
+        const variants = new Set([answer]);
+        answer
+          .split("/")
+          .map((item) => item.trim())
+          .filter(Boolean)
+          .forEach((item) => variants.add(item));
+        return Array.from(variants);
+      }
+
+      function isFillAnswerCorrect(userAnswer, correctAnswer) {
+        const normalizedInput = normalizeAnswer(userAnswer);
+        if (!normalizedInput) {
+          return false;
+        }
+
+        return getAcceptedAnswers(correctAnswer).some(
+          (answer) => normalizeAnswer(answer) === normalizedInput,
+        );
+      }
+
+      function createQuestionId(item, type, direction) {
+        return `${type}-${direction}-${item.en.toLowerCase()}`;
+      }
+
+      function sampleWrongAnswers(
+        sourceVocabulary,
+        correctItem,
+        isViToEn,
+        count = DEFAULT_OPTION_COUNT - 1,
+      ) {
+        const correctAnswer = isViToEn ? correctItem.en : correctItem.vi;
+        const category = getWordCategory(correctItem.en);
+        const sameCategoryCandidates = shuffleArray(
+          sourceVocabulary.filter(
+            (item) =>
+              item.en !== correctItem.en &&
+              getWordCategory(item.en) === category,
+          ),
+        );
+        const fallbackCandidates = shuffleArray(
+          sourceVocabulary.filter((item) => item.en !== correctItem.en),
+        );
+        const selectedAnswers = [];
+
+        const pushUniqueAnswers = (candidates) => {
+          candidates.forEach((candidateItem) => {
+            if (selectedAnswers.length >= count) {
+              return;
+            }
+
+            const candidateAnswer = isViToEn
+              ? candidateItem.en
+              : candidateItem.vi;
+
+            if (
+              candidateAnswer !== correctAnswer &&
+              !selectedAnswers.includes(candidateAnswer)
+            ) {
+              selectedAnswers.push(candidateAnswer);
+            }
+          });
+        };
+
+        pushUniqueAnswers(sameCategoryCandidates);
+        if (selectedAnswers.length < count) {
+          pushUniqueAnswers(fallbackCandidates);
+        }
+
+        return selectedAnswers;
+      }
+
+      function createMultipleChoiceQuestion(
+        item,
+        sourceVocabulary = vocabulary,
+        optionCount = DEFAULT_OPTION_COUNT,
+      ) {
         const isViToEn = Math.random() > 0.5;
+        const direction = isViToEn ? "vi-to-en" : "en-to-vi";
         const correctAnswer = isViToEn ? item.en : item.vi;
-        const pool = vocabulary.map((v) => (isViToEn ? v.en : v.vi));
-        const wrongAnswers = sampleWrongAnswers(pool, correctAnswer, 3);
-        const options = shuffleArray([correctAnswer, ...wrongAnswers]);
+        const wrongAnswers = sampleWrongAnswers(
+          sourceVocabulary,
+          item,
+          isViToEn,
+          optionCount - 1,
+        );
+        const options = shuffleArray([correctAnswer, ...wrongAnswers]).slice(
+          0,
+          optionCount,
+        );
 
         return {
+          id: createQuestionId(item, "mcq", direction),
+          type: "mcq",
           text: isViToEn
             ? `Từ tiếng Việt "${item.vi}" có nghĩa tiếng Anh là gì?`
             : `Từ tiếng Anh "${item.en}" có nghĩa tiếng Việt là gì?`,
           options,
           correct: options.indexOf(correctAnswer),
+          answer: correctAnswer,
         };
       }
 
-      function generateQuestions(sourceVocabulary = vocabulary) {
-        return sourceVocabulary.map((item) => createBilingualQuestion(item));
+      function createListeningQuestion(
+        item,
+        sourceVocabulary = vocabulary,
+        optionCount = DEFAULT_OPTION_COUNT,
+      ) {
+        const canSpeakVietnamese = hasLanguageVoice("vi");
+        const canSpeakEnglish = hasLanguageVoice("en");
+
+        let isViToEn = Math.random() > 0.5;
+        if (!canSpeakVietnamese && canSpeakEnglish) {
+          isViToEn = false;
+        } else if (canSpeakVietnamese && !canSpeakEnglish) {
+          isViToEn = true;
+        }
+
+        const direction = isViToEn ? "listen-vi-to-en" : "listen-en-to-vi";
+        const correctAnswer = isViToEn ? item.en : item.vi;
+        const wrongAnswers = sampleWrongAnswers(
+          sourceVocabulary,
+          item,
+          isViToEn,
+          optionCount - 1,
+        );
+        const options = shuffleArray([correctAnswer, ...wrongAnswers]).slice(
+          0,
+          optionCount,
+        );
+        const listenLang = isViToEn ? "vi-VN" : "en-US";
+        const rawListenText = isViToEn ? item.vi : item.en;
+
+        return {
+          id: createQuestionId(item, "listen", direction),
+          type: "listen",
+          text: isViToEn
+            ? "Nghe phát âm tiếng Việt và chọn từ tiếng Anh đúng"
+            : "Nghe phát âm tiếng Anh và chọn nghĩa tiếng Việt đúng",
+          options,
+          correct: options.indexOf(correctAnswer),
+          answer: correctAnswer,
+          listenText: toSpeechFriendlyText(rawListenText, listenLang),
+          listenLang,
+          listenHint: isViToEn
+            ? "Bấm nghe để phát âm tiếng Việt"
+            : "Bấm nghe để phát âm tiếng Anh",
+          answerLanguageHint: isViToEn
+            ? "Đáp án hiển thị bằng tiếng Anh"
+            : "Đáp án hiển thị bằng tiếng Việt",
+        };
       }
 
-      questions = generateQuestions();
+      function createFillBlankQuestion(item) {
+        const isViToEn = Math.random() > 0.5;
+        const direction = isViToEn ? "fill-vi-to-en" : "fill-en-to-vi";
+        const answer = isViToEn ? item.en : item.vi;
+
+        return {
+          id: createQuestionId(item, "fill", direction),
+          type: "fill",
+          text: isViToEn
+            ? `Điền từ tiếng Anh vào chỗ trống: "${item.vi}" = ____`
+            : `Điền nghĩa tiếng Việt vào chỗ trống: "${item.en}" = ____`,
+          answer,
+          placeholder: isViToEn
+            ? "Nhập từ tiếng Anh..."
+            : "Nhập nghĩa tiếng Việt...",
+        };
+      }
+
+      function createQuestionByType(
+        item,
+        sourceVocabulary,
+        optionCount,
+        questionType,
+      ) {
+        if (questionType === "listen") {
+          return createListeningQuestion(item, sourceVocabulary, optionCount);
+        }
+
+        if (questionType === "fill") {
+          return createFillBlankQuestion(item);
+        }
+
+        if (questionType === "mixed") {
+          const types = ["mcq", "listen", "fill"];
+          const randomType = types[Math.floor(Math.random() * types.length)];
+          return createQuestionByType(
+            item,
+            sourceVocabulary,
+            optionCount,
+            randomType,
+          );
+        }
+
+        return createMultipleChoiceQuestion(item, sourceVocabulary, optionCount);
+      }
+
+      function generateQuestions(
+        sourceVocabulary = vocabulary,
+        optionCount = DEFAULT_OPTION_COUNT,
+        questionType = "mcq",
+      ) {
+        return sourceVocabulary.map((item) =>
+          createQuestionByType(item, sourceVocabulary, optionCount, questionType),
+        );
+      }
+
+      questions = generateQuestions(
+        vocabulary,
+        currentOptionCount,
+        currentQuestionType,
+      );
       let wrongQuestions = []; // Store wrong questions for review
-      let currentMode = ""; // exam, quickReview, wrongReview, all
+      let currentMode = ""; // exam, quickReview, wrongReview, all, fill, listen
       let isQuickReviewMode = false;
       let answeredCount = 0;
+      let hasShownVoiceWarning = false;
 
       // Initialize
       document.getElementById("totalQuestionsCount").textContent =
@@ -1208,20 +1493,134 @@
         return shuffled;
       }
 
-      function getRandomQuestions(count) {
+      function getRandomQuestions(
+        count,
+        optionCount = DEFAULT_OPTION_COUNT,
+        questionType = "mcq",
+      ) {
         const shuffled = shuffleArray(vocabulary);
-        const selectedVocabulary = shuffled.slice(0, Math.min(count, shuffled.length));
-        return generateQuestions(selectedVocabulary);
+        const selectedVocabulary = shuffled.slice(
+          0,
+          Math.min(count, shuffled.length),
+        );
+        return generateQuestions(selectedVocabulary, optionCount, questionType);
+      }
+
+      function getSpeechVoices() {
+        if (!("speechSynthesis" in window)) {
+          return [];
+        }
+
+        return window.speechSynthesis.getVoices() || [];
+      }
+
+      function hasLanguageVoice(langPrefix) {
+        const voices = getSpeechVoices();
+        const normalizedPrefix = (langPrefix || "").toLowerCase();
+
+        return voices.some((voice) =>
+          (voice.lang || "").toLowerCase().startsWith(normalizedPrefix),
+        );
+      }
+
+      function toSpeechFriendlyText(text, lang = "en-US") {
+        const separator = lang.toLowerCase().startsWith("vi") ? " hoặc " : " or ";
+
+        return (text || "")
+          .toString()
+          .replace(/\//g, separator)
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function getVoiceForLanguage(lang) {
+        const voices = getSpeechVoices();
+        if (!voices.length) {
+          return null;
+        }
+
+        const normalizedLang = (lang || "").toLowerCase();
+        const baseLang = normalizedLang.split("-")[0];
+
+        return (
+          voices.find(
+            (voice) => (voice.lang || "").toLowerCase() === normalizedLang,
+          ) ||
+          voices.find((voice) =>
+            (voice.lang || "").toLowerCase().startsWith(`${baseLang}-`),
+          ) ||
+          voices.find((voice) =>
+            (voice.lang || "").toLowerCase().startsWith(baseLang),
+          ) ||
+          null
+        );
+      }
+
+      function playPronunciation(text, lang = "en-US") {
+        if (!("speechSynthesis" in window)) {
+          alert("Trình duyệt của bạn chưa hỗ trợ phát âm tự động.");
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const selectedVoice = getVoiceForLanguage(lang);
+
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+          utterance.lang = selectedVoice.lang;
+        } else {
+          utterance.lang = lang;
+
+          if (
+            lang.toLowerCase().startsWith("vi") &&
+            !hasShownVoiceWarning
+          ) {
+            alert(
+              "Thiết bị chưa có giọng đọc tiếng Việt phù hợp, âm có thể chưa thật chuẩn.",
+            );
+            hasShownVoiceWarning = true;
+          }
+        }
+
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function playQuestionAudio(index) {
+        const question = questions[index];
+        if (!question || question.type !== "listen") {
+          return;
+        }
+
+        playPronunciation(
+          toSpeechFriendlyText(question.listenText, question.listenLang),
+          question.listenLang,
+        );
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.addEventListener("voiceschanged", () => {
+          window.speechSynthesis.getVoices();
+        });
       }
 
       // Mode functions
       function startExam() {
         currentMode = "exam";
         isQuickReviewMode = false;
-        questions = getRandomQuestions(40);
+        currentOptionCount = HARD_OPTION_COUNT;
+        currentQuestionType = "mcq";
+        questions = getRandomQuestions(
+          40,
+          currentOptionCount,
+          currentQuestionType,
+        );
         showQuiz(
           "Chọn đề 40 câu",
-          "Random từ ngân hàng " + vocabulary.length + " câu",
+          "5 đáp án/câu • nhiễu gần nghĩa",
           "from-indigo-500 to-purple-600",
           "file-text",
         );
@@ -1230,12 +1629,54 @@
       function startQuickReview() {
         currentMode = "quickReview";
         isQuickReviewMode = true;
-        questions = getRandomQuestions(40);
+        currentOptionCount = DEFAULT_OPTION_COUNT;
+        currentQuestionType = "mcq";
+        questions = getRandomQuestions(
+          40,
+          currentOptionCount,
+          currentQuestionType,
+        );
         showQuiz(
           "Ôn nhanh",
-          "Xem đáp án đúng ngay lập tức",
+          "4 đáp án/câu • xem đáp án đúng ngay lập tức",
           "from-emerald-500 to-teal-600",
           "zap",
+        );
+      }
+
+      function startFillBlankMode() {
+        currentMode = "fill";
+        isQuickReviewMode = false;
+        currentOptionCount = DEFAULT_OPTION_COUNT;
+        currentQuestionType = "fill";
+        questions = getRandomQuestions(
+          40,
+          currentOptionCount,
+          currentQuestionType,
+        );
+        showQuiz(
+          "Điền chỗ trống",
+          "40 câu • nhập đáp án Anh ↔ Việt",
+          "from-cyan-500 to-blue-600",
+          "pen-line",
+        );
+      }
+
+      function startListeningMode() {
+        currentMode = "listen";
+        isQuickReviewMode = false;
+        currentOptionCount = DEFAULT_OPTION_COUNT;
+        currentQuestionType = "listen";
+        questions = getRandomQuestions(
+          40,
+          currentOptionCount,
+          currentQuestionType,
+        );
+        showQuiz(
+          "Luyện nghe",
+          "40 câu • nghe phát âm rồi chọn đáp án",
+          "from-sky-500 to-indigo-600",
+          "headphones",
         );
       }
 
@@ -1258,10 +1699,16 @@
       function startAllQuestions() {
         currentMode = "all";
         isQuickReviewMode = false;
-        questions = generateQuestions(shuffleArray([...vocabulary]));
+        currentOptionCount = HARD_OPTION_COUNT;
+        currentQuestionType = "mcq";
+        questions = generateQuestions(
+          shuffleArray([...vocabulary]),
+          currentOptionCount,
+          currentQuestionType,
+        );
         showQuiz(
           "Tất cả câu hỏi",
-          `${vocabulary.length} câu trong ngân hàng`,
+          `${vocabulary.length} câu • 5 đáp án/câu`,
           "from-amber-500 to-orange-600",
           "book-open",
         );
@@ -1296,6 +1743,10 @@
       }
 
       function backToMenu() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+
         // Hide quiz elements
         document.getElementById("currentModeIndicator").classList.add("hidden");
         document.getElementById("progressContainer").classList.add("hidden");
@@ -1369,52 +1820,101 @@
         );
 
         questions.forEach((q, index) => {
-          const shuffledOptions = shuffleArray(
-            q.options.map((opt, i) => ({ text: opt, index: i })),
-          );
-          q.shuffled = shuffledOptions;
-
           const div = document.createElement("div");
           div.className =
             "question-card glass-card p-6 rounded-3xl opacity-0 translate-y-8 will-change-transform will-change-opacity";
           div.id = `question-${index}`;
 
-          div.innerHTML = `
-            <div class="flex items-start gap-4 mb-6">
-              <span class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                ${index + 1}
-              </span>
-              <h3 class="text-xl font-bold text-white pt-2">${q.text}</h3>
-            </div>
-            <div class="space-y-3 pl-16">
-              ${shuffledOptions
-                .map(
-                  (opt, optIndex) => `
-                <label class="option-label block cursor-pointer ${
-                  isQuickReviewMode && opt.index === q.correct
-                    ? "correct-answer"
-                    : ""
-                }" data-index="${opt.index}">
-                  <input type="radio" name="q${index}" value="${
-                    opt.index
-                  }" class="hidden peer" onchange="updateProgress()">
-                  <div class="option-content flex items-center gap-4 p-4 bg-slate-800/50 border-2 border-slate-600/30 rounded-2xl hover:border-purple-500/50 hover:bg-slate-700/50 transition-colors duration-200">
-                    <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-sm font-bold text-slate-300 border border-slate-600/50">
-                      ${String.fromCharCode(65 + optIndex)}
-                    </span>
-                    <span class="text-slate-200 font-medium">${opt.text}</span>
-                    ${
-                      isQuickReviewMode && opt.index === q.correct
-                        ? '<span class="ml-auto"><i data-lucide="check" class="w-6 h-6 text-white"></i></span>'
-                        : '<span class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity"><i data-lucide="check-circle-2" class="w-6 h-6 text-purple-400"></i></span>'
-                    }
+          if (q.type === "fill") {
+            div.innerHTML = `
+              <div class="flex items-start gap-4 mb-6">
+                <span class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  ${index + 1}
+                </span>
+                <h3 class="text-xl font-bold text-white pt-2">${q.text}</h3>
+              </div>
+              <div class="space-y-3 pl-16">
+                <input
+                  type="text"
+                  name="q${index}"
+                  class="fill-input"
+                  placeholder="${q.placeholder || "Nhập đáp án..."}"
+                  oninput="updateProgress()"
+                  autocomplete="off"
+                />
+                <p class="fill-feedback hidden text-sm font-semibold"></p>
+              </div>
+            `;
+          } else {
+            const shuffledOptions = shuffleArray(
+              q.options.map((opt, i) => ({ text: opt, index: i })),
+            );
+            q.shuffled = shuffledOptions;
+
+            const listenControls =
+              q.type === "listen"
+                ? `
+                  <div class="mb-4 p-3 rounded-2xl bg-sky-500/10 border border-sky-400/30">
+                    <div class="flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-sky-200 text-sm font-medium">${
+                          q.listenHint || "Bấm để nghe phát âm"
+                        }</p>
+                        <p class="text-sky-100/80 text-xs mt-1">${
+                          q.answerLanguageHint || ""
+                        }</p>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="playQuestionAudio(${index})"
+                        class="listen-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-100 font-semibold"
+                      >
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        Nghe
+                      </button>
+                    </div>
                   </div>
-                </label>
-              `,
-                )
-                .join("")}
-            </div>
-          `;
+                `
+                : "";
+
+            div.innerHTML = `
+              <div class="flex items-start gap-4 mb-6">
+                <span class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  ${index + 1}
+                </span>
+                <h3 class="text-xl font-bold text-white pt-2">${q.text}</h3>
+              </div>
+              <div class="space-y-3 pl-16">
+                ${listenControls}
+                ${shuffledOptions
+                  .map(
+                    (opt, optIndex) => `
+                  <label class="option-label block cursor-pointer ${
+                    isQuickReviewMode && opt.index === q.correct
+                      ? "correct-answer"
+                      : ""
+                  }" data-index="${opt.index}">
+                    <input type="radio" name="q${index}" value="${
+                      opt.index
+                    }" class="hidden peer" onchange="updateProgress()">
+                    <div class="option-content flex items-center gap-4 p-4 bg-slate-800/50 border-2 border-slate-600/30 rounded-2xl hover:border-purple-500/50 hover:bg-slate-700/50 transition-colors duration-200">
+                      <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-sm font-bold text-slate-300 border border-slate-600/50">
+                        ${String.fromCharCode(65 + optIndex)}
+                      </span>
+                      <span class="text-slate-200 font-medium">${opt.text}</span>
+                      ${
+                        isQuickReviewMode && opt.index === q.correct
+                          ? '<span class="ml-auto"><i data-lucide="check" class="w-6 h-6 text-white"></i></span>'
+                          : '<span class="ml-auto opacity-0 peer-checked:opacity-100 transition-opacity"><i data-lucide="check-circle-2" class="w-6 h-6 text-purple-400"></i></span>'
+                      }
+                    </div>
+                  </label>
+                `,
+                  )
+                  .join("")}
+              </div>
+            `;
+          }
 
           fragment.appendChild(div);
           observer.observe(div);
@@ -1425,9 +1925,15 @@
       }
 
       function updateProgress() {
-        answeredCount = questions.filter((_, i) =>
-          document.querySelector(`input[name="q${i}"]:checked`),
-        ).length;
+        answeredCount = questions.filter((q, i) => {
+          if (q.type === "fill") {
+            const input = document.querySelector(`input[name="q${i}"]`);
+            return input && input.value.trim() !== "";
+          }
+
+          return document.querySelector(`input[name="q${i}"]:checked`);
+        }).length;
+
         const percent = (answeredCount / questions.length) * 100;
 
         gsap.to("#progressBar", {
@@ -1512,9 +2018,10 @@
         const questionDivs = document.querySelectorAll(".question-card");
         const submitBtn = document.getElementById("submitBtn");
         const newWrongQuestions = [];
+        const correctedQuestionKeys = [];
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML =           `
+        submitBtn.innerHTML = `
           <span class="relative z-10 flex items-center gap-3">
             <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -1526,35 +2033,73 @@
 
         setTimeout(() => {
           questions.forEach((q, index) => {
-            const selected = document.querySelector(
-              `input[name="q${index}"]:checked`,
-            );
             const div = questionDivs[index];
-            const labels = div.querySelectorAll(".option-label");
+            const questionKey = q.id || `${q.type || "mcq"}-${q.text}`;
+            let isCorrect = false;
 
-            labels.forEach((label) => {
-              const optIndex = parseInt(label.dataset.index);
-              if (optIndex === q.correct) {
-                label.classList.add("correct-answer");
-                const iconSpan = label.querySelector(
-                  ".option-content span:last-child",
-                );
-                iconSpan.innerHTML =
-                  '<i data-lucide="check" class="w-6 h-6 text-white"></i>';
-                iconSpan.classList.remove("opacity-0");
-              } else if (selected && parseInt(selected.value) === optIndex) {
-                label.classList.add("wrong-answer");
-                const iconSpan = label.querySelector(
-                  ".option-content span:last-child",
-                );
-                iconSpan.innerHTML =
-                  '<i data-lucide="x" class="w-6 h-6 text-white"></i>';
-                iconSpan.classList.remove("opacity-0");
+            if (q.type === "fill") {
+              const input = document.querySelector(`input[name="q${index}"]`);
+              const feedback = div.querySelector(".fill-feedback");
+              const userAnswer = input ? input.value : "";
+
+              isCorrect = isFillAnswerCorrect(userAnswer, q.answer);
+
+              if (input) {
+                input.disabled = true;
+                input.classList.remove("fill-correct", "fill-wrong");
+                input.classList.add(isCorrect ? "fill-correct" : "fill-wrong");
               }
-            });
 
-            if (selected && parseInt(selected.value) === q.correct) {
+              if (feedback) {
+                feedback.classList.remove(
+                  "hidden",
+                  "text-emerald-400",
+                  "text-red-400",
+                );
+                feedback.classList.add(
+                  isCorrect ? "text-emerald-400" : "text-red-400",
+                );
+                feedback.textContent = isCorrect
+                  ? `Chính xác: ${q.answer}`
+                  : `Đáp án đúng: ${q.answer}`;
+              }
+            } else {
+              const selected = document.querySelector(
+                `input[name="q${index}"]:checked`,
+              );
+              const labels = div.querySelectorAll(".option-label");
+
+              labels.forEach((label) => {
+                const optIndex = parseInt(label.dataset.index, 10);
+                if (optIndex === q.correct) {
+                  label.classList.add("correct-answer");
+                  const iconSpan = label.querySelector(
+                    ".option-content span:last-child",
+                  );
+                  if (iconSpan) {
+                    iconSpan.innerHTML =
+                      '<i data-lucide="check" class="w-6 h-6 text-white"></i>';
+                    iconSpan.classList.remove("opacity-0");
+                  }
+                } else if (selected && parseInt(selected.value, 10) === optIndex) {
+                  label.classList.add("wrong-answer");
+                  const iconSpan = label.querySelector(
+                    ".option-content span:last-child",
+                  );
+                  if (iconSpan) {
+                    iconSpan.innerHTML =
+                      '<i data-lucide="x" class="w-6 h-6 text-white"></i>';
+                    iconSpan.classList.remove("opacity-0");
+                  }
+                }
+              });
+
+              isCorrect = selected && parseInt(selected.value, 10) === q.correct;
+            }
+
+            if (isCorrect) {
               score++;
+              correctedQuestionKeys.push(questionKey);
               gsap.to(div, {
                 scale: 1.02,
                 duration: 0.3,
@@ -1568,35 +2113,23 @@
               div.style.borderColor = "rgba(239, 68, 68, 0.5)";
               div.style.boxShadow = "0 0 30px rgba(239, 68, 68, 0.2)";
 
-              // Add to wrong questions (avoid duplicates)
-              const originalQuestion = {
-                text: q.text,
-                options: q.options,
-                correct: q.correct,
-              };
+              const exists = wrongQuestions.some((wq) => {
+                const key = wq.id || `${wq.type || "mcq"}-${wq.text}`;
+                return key === questionKey;
+              });
 
-              // Check if not already in wrongQuestions
-              const exists = wrongQuestions.some((wq) => wq.text === q.text);
               if (!exists) {
-                newWrongQuestions.push(originalQuestion);
+                newWrongQuestions.push(q);
               }
             }
           });
 
-          // Add new wrong questions to the list
           wrongQuestions = [...wrongQuestions, ...newWrongQuestions];
 
-          // If reviewing wrong questions and answered correctly, remove from list
           if (currentMode === "wrongReview") {
-            questions.forEach((q, index) => {
-              const selected = document.querySelector(
-                `input[name="q${index}"]:checked`,
-              );
-              if (selected && parseInt(selected.value) === q.correct) {
-                wrongQuestions = wrongQuestions.filter(
-                  (wq) => wq.text !== q.text,
-                );
-              }
+            wrongQuestions = wrongQuestions.filter((wq) => {
+              const key = wq.id || `${wq.type || "mcq"}-${wq.text}`;
+              return !correctedQuestionKeys.includes(key);
             });
           }
 
@@ -1674,14 +2207,25 @@
       }
 
       function restartQuiz() {
-        if (currentMode === "exam") {
-          questions = getRandomQuestions(40);
-        } else if (currentMode === "quickReview") {
-          questions = getRandomQuestions(40);
+        if (
+          currentMode === "exam" ||
+          currentMode === "quickReview" ||
+          currentMode === "fill" ||
+          currentMode === "listen"
+        ) {
+          questions = getRandomQuestions(
+            40,
+            currentOptionCount,
+            currentQuestionType,
+          );
         } else if (currentMode === "wrongReview") {
           questions = shuffleArray([...wrongQuestions]);
         } else {
-          questions = generateQuestions(shuffleArray([...vocabulary]));
+          questions = generateQuestions(
+            shuffleArray([...vocabulary]),
+            currentOptionCount,
+            currentQuestionType,
+          );
         }
         resetQuizUI();
       }
@@ -1730,5 +2274,17 @@
     </script>
   </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
